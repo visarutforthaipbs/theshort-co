@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #121212;
+  --color-fg-secondary: #FAFAFA;
+  --color-accent: #FF4B3E;
+
+  --font-prompt: var(--font-db-helvethaica), sans-serif;
+  --font-sarabun: var(--font-db-helvethaica), sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #121212;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF4B3E;
+}
+
+/* Selection Color */
+::selection {
+  background-color: #FF4B3E;
+  color: #FAFAFA;
+}
+
+/* Utility Helpers */
+.font-prompt {
+  font-family: var(--font-db-helvethaica);
+}
+
+.font-sarabun {
+  font-family: var(--font-db-helvethaica);
+}
+
+/* Premium radial gradient overlay for background */
+.radial-grid {
+  background-image: 
+    radial-gradient(circle at 50% 30%, rgba(255, 75, 62, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 100% 0%, rgba(255, 75, 62, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(255, 75, 62, 0.03) 0%, transparent 40%);
+}
+
+/* Premium Glassmorphic / Glow Cards */
+.glow-card {
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(26, 26, 26, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glow-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(to bottom, rgba(255, 75, 62, 0.15), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.4s ease;
+}
+
+.glow-card:hover::after {
+  opacity: 1;
+  background: linear-gradient(to bottom, #FF4B3E, transparent);
+}
+
+.glow-button {
+  box-shadow: 0 0 15px rgba(255, 75, 62, 0.15);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glow-button:hover {
+  box-shadow: 0 0 25px rgba(255, 75, 62, 0.45);
+}
+
+/* Video Frame Glare Effect */
+.glare-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.glare-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: 0.75s;
+}
+
+.glare-effect:hover::before {
+  left: 150%;
+}
